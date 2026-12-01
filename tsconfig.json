@@ -1,1 +1,24 @@
-{}
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM"],
+    "moduleCodegen": "ES2022",
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["apps/stoughton_me/src/*"],
+      "@shared/*": ["packages/shared-utils/src/*"],
+      "@ui/*": ["packages/ui-components/src/public/*"]
+    }
+  },
+  "include": [
+    "apps/stoughton_me/src/**/*.ts",
+    "apps/stoughton_me/src/**/*.tsx"
+  ]
+}

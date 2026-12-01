@@ -1,0 +1,26 @@
+{
+  "name": "stoughton_me",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@stoughton/shared-utils": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@stoughton/ui-components": "*",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.96.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

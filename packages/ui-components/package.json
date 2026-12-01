@@ -1,0 +1,14 @@
+{
+  "name": "@stoughton/ui-components",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "oxlint"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "typescript": ">=4.9.0"
+  }
+}

@@ -1,82 +1,106 @@
-# Monorepo
+# Ryan Stoughton - Monorepo
 
-A modern monorepo following [pnpm workspaces](https://pnpm.io/workspaces) architecture with strict TypeScript configurations.
+A properly structured npm monorepo following the standard `apps/` and `packages/` convention.
 
-## Structure
+## 📁 Structure
 
 ```
 monorepo/
-├── apps/
-│   └── frontend/        # Vite + React + TypeScript app
-├── packages/
-│   └── types/           # Shared type definitions
-├── pnpm-workspace.yaml
-├── package.json
+├── apps/                          # Application code (runs in browsers)
+│   └── stoughton_me/             # Your portfolio app
+├── packages/                      # Shared libraries (importable by others)
+│   ├── shared-utils/              # Common utilities, helpers, types
+│   │   ├── src/
+│   │   │   └── index.ts           # Entry point for utilities
+│   │   └── tsconfig.json
+│   └── ui-components/             # Reusable React components
+│       ├── src/public/
+│       │   └── index.tsx          # Main export file
+│       └── tsconfig.json
+├── root/package.json             # Workspace configuration only
 └── README.md
 ```
 
-## Getting Started
+## 📝 Key Files
 
-### Development
+### `root/package.json`
 
-```bash
-# Install all workspace dependencies
-pnpm install
+- Contains **only** workspace configuration and root-level scripts
+- Uses `"workspaces"` object with `"packages"` array for npm v8+ syntax
+- Defines `apps/*` and `packages/*` workspace patterns
+- Root scripts can target specific workspaces using `npm -w <workspace>`
 
-# Start the frontend dev server
-pnpm --filter frontend dev
-```
+### `apps/stoughton_me/package.json`
 
-### Build All Apps
+- Defines your application's dependencies and build targets
+- Includes app-specific scripts (dev, build, lint)
+- References shared packages from `packages/` using `"workspace:*"` version
 
-```bash
-pnpm run build
-```
+### `packages/<pkg>/package.json`
 
-Or use pnpm to build specific apps:
+- Defines package metadata (`name`, `version`, `main`, `types`)
+- Sets up peerDependencies for required packages
+- Includes build and test scripts
 
-```bash
-# Build only the frontend app
-pnpm --filter frontend build
+## 🚀 Commands
 
-# Build all apps (requires a proper root package.json)
-pnpm run build --workspaces
-```
-
-## Available Scripts
-
-| Script         | Description                          |
-|----------------|--------------------------------------|
-| `dev`          | Start dev server in current workspace |
-| `build`        | Build apps in current workspace       |
-| `lint`        | Run ESLint on current workspace       |
-
-Run any of the following commands with `pnpm --filter frontend` to target the frontend app:
+### Workspace Scripts
 
 ```bash
-# Target specific app
-pnpm dev            # Start dev server for frontend
-pnpm build          # Build frontend for production
-pnpm lint           # Lint frontend code
+# Run dev server for portfolio app
+npm -w apps/stoughton_me dev
+
+# Build the app
+npm -w apps/stoughton_me build
+
+# Lint the app
+npm -w apps/stoughton_me lint
+
+# Build shared utilities package
+npm -w packages/shared-utils build
+
+# Install all dependencies (includes workspace linking)
+npx workspaces/packages
 ```
 
-## Development Guide
+### Workspace Reference
 
-### Adding a New Package
+The monorepo uses workspace protocol for version management:
+- `workspace:*` = current version of the workspace
+- Allows apps and packages to depend on each other with latest versions
 
-1. Create the package folder in `packages/`
-2. Initialize with `package.json`
-3. Export types or libraries
+## 🔄 Dependencies Flow
 
-### Adding a New App
+```
+apps/stoughton_me/src/components/          (imports)
+└── @stoughton/shared-utils/              (utilities)
+    └── src/index.ts                      (entry point)
 
-1. Create the app folder in `apps/`
-2. Follow the `frontend` template structure
-3. Add to `pnpm-workspace.yaml`
+apps/stoughton_me/src/components/          (imports)
+└── @stoughton/ui-components/             (React components)
+    └── src/public/index.tsx              (exports)
+```
 
-## Tech Stack
+## 📦 Creating New Projects
 
-- **Frontend**: React 19 with Vite
-- **TypeScript**: Strict mode enabled
-- **Build Tool**: Vite (fast HMR)
-- **Package Manager**: pnpm workspaces
+### App (runs in browser):
+```bash
+npm create vite@latest apps/<app-name> -- --template react-ts
+```
+
+### Package (importable library):
+```bash
+npm create vite@packages/<pkg-name> -- --template ts-config-only
+cd packages/<pkg-name>
+mkdir -p src/public && touch src/public/index.tsx
+```
+
+## 🎯 Best Practices
+
+1. **Apps** should always be in `apps/` folder for clarity
+2. **Packages** should use scoped names (`@stoughton/*`) for internal use
+3. Always reference workspaces with `"workspace:*"` version
+4. Keep `root/package.json` minimal - only workspace config and root scripts
+5. Package scripts should mirror app scripts (build, lint)
+
+Enjoy building your monorepo! 🚀
